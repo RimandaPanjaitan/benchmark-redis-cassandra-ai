@@ -1,0 +1,6 @@
+redis
+cassandra-driver
+pyasyncore
+numpy
+pandas
+matplotlib

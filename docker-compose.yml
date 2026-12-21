@@ -1,0 +1,35 @@
+services:
+  redis:
+    image: redis/redis-stack:latest
+    container_name: bench_redis
+    ports:
+      - "6379:6379"
+      - "8001:8001"
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+    volumes:
+      - redis_data:/data
+
+  cassandra:
+    image: cassandra:5.0
+    container_name: bench_cassandra
+    ports:
+      - "9042:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=BenchmarkCluster
+      - MAX_HEAP_SIZE=2G
+      - HEAP_NEWSIZE=400M
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+
+volumes:
+  redis_data:
+  cassandra_data:
