@@ -78,7 +78,7 @@ def run_single_benchmark(session, records, query_vectors, run_id):
             session,
             insert_stmt,
             params[start:start + chunk_size],
-            concurrency=8
+            concurrency=2
         )
 
     # Bangun Index SAI setelah data masuk dan tunggu hingga siap 100%
@@ -161,6 +161,7 @@ def run_single_benchmark(session, records, query_vectors, run_id):
 def main():
     cluster = Cluster(["127.0.0.1"], port=9042)
     session = cluster.connect()
+    session.default_timeout = 60
     session.default_timeout = 60.0
     records, query_vectors = load_dataset()
 
