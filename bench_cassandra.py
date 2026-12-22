@@ -78,7 +78,7 @@ def run_single_benchmark(session, records, query_vectors, run_id):
             session,
             insert_stmt,
             params[start:start + chunk_size],
-            concurrency=16
+            concurrency=8
         )
 
     # Bangun Index SAI setelah data masuk dan tunggu hingga siap 100%
